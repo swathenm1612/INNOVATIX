@@ -16,7 +16,7 @@ window.INNOVATIX_CONFIG = {
     { name: "Barathram", phone: "6380564753" },
     { name: "Swathe", phone: "9965233077" }
   ],
-  transport: "Perundurai Bus Stand ⇄ KEC — Morning: 7:00 AM–8:45 AM | Evening: 4:15 PM–6:30 PM",
+  transport: "🚌 BUS FACILITY AVAILABLE | Perundurai Bus Stand ⇄ KEC — Morning: 7:00 AM–8:45 AM | Evening: 4:15 PM–6:30 PM",
   events: [
     { id:"papertrail", code:"01", icon:"⌁", name:"PaperTrail", category:"Paper Presentation",
       short:"Put your research, ideas and technical thinking in the spotlight.",
