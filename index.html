@@ -334,6 +334,50 @@ OPEN DIRECTIONS IN GOOGLE MAPS ↗
 </div>
 </section>
 <section id="register"><div class="wrap"><div class="register"><div><div class="eyebrow">YOUR NEXT MOVE</div><h2>Be part of the new era.</h2><p>Choose your event, complete registration and get ready to build, present, design and compete at INNOVATIX ’26 2.0.</p><div class="fees"><span class="fee-pill">CSI Members <b id="feeInlineCsi">₹200</b></span><span class="fee-pill">Non-CSI <b id="feeInlineNon">₹270</b></span></div><div class="notice" id="formNotice">Add your published Google Form URL in <b>config.js</b> under <b>formLink</b> to activate registration.</div></div><div><a class="btn register-link" href="#register">REGISTER NOW ↗</a></div></div></div></section>
+<!-- INSTAGRAM GALLERY -->
+<section id="instagram">
+<div class="wrap">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">FOLLOW OUR JOURNEY</div>
+<h2>INNOVATIX on Instagram.</h2>
+</div>
+<p>Discover our latest updates, reels and event moments.</p>
+</div>
+
+<div class="instagram-gallery">
+
+<blockquote class="instagram-media"
+data-instgrm-permalink="https://www.instagram.com/reel/DUu7vjeD3ax/"
+data-instgrm-version="14">
+</blockquote>
+
+<blockquote class="instagram-media"
+data-instgrm-permalink="https://www.instagram.com/reel/DSmx_m_D0jh/"
+data-instgrm-version="14">
+</blockquote>
+
+<blockquote class="instagram-media"
+data-instgrm-permalink="https://www.instagram.com/reel/DVqg8VsD0AO/"
+data-instgrm-version="14">
+</blockquote>
+
+</div>
+
+<div style="text-align:center">
+<a class="instagram-follow"
+href="https://www.instagram.com/csi_kec/"
+target="_blank"
+rel="noopener noreferrer">
+FOLLOW @CSI_KEC ON INSTAGRAM ↗
+</a>
+</div>
+
+</div>
+</section>
+
+<script async src="https://www.instagram.com/embed.js"></script>
 <section id="contact"><div class="wrap"><div class="section-head"><div><div class="eyebrow">NEED ASSISTANCE?</div><h2>Contact the team.</h2></div><p>Reach out to the organisers for event and registration queries.</p></div><div class="contact-grid" id="contactGrid"></div></div></section>
 </main>
 <section class="detail" id="eventDetail"><div class="wrap"><a href="#events" class="detail-back" id="backEvents">← BACK TO ALL EVENTS</a><div class="detail-panel" id="detailPanel"></div></div></section>
@@ -659,11 +703,52 @@ footer a{color:#e6b14b !important}
 .wa-options a{color:var(--text);font-size:12px;padding:8px;border-bottom:1px solid var(--line);text-decoration:none}
 .wa-options a:hover{color:var(--green)}
 
-/* INSTAGRAM GALLERY */
-.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.insta-card{min-height:190px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#112b1b,#08160e);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;text-decoration:none;color:var(--text);transition:.25s}
-.insta-card:hover{transform:translateY(-5px);border-color:#a6ff6780}
-.insta-card strong{font:700 20px var(--display);color:var(--green)}
-.insta-card span{font-size:12px;color:var(--muted);margin-top:8px}
-@media(max-width:600px){.insta-grid{grid-template-columns:1fr}.venue-map iframe{height:260px}.wa-float{right:13px;bottom:13px}}
+/* INSTAGRAM REEL GALLERY */
+.instagram-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+}
+
+.instagram-gallery .instagram-media{
+  min-width:0 !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 !important;
+  background:#0c1d12 !important;
+  border:1px solid var(--line) !important;
+  border-radius:12px !important;
+  overflow:hidden;
+}
+
+.instagram-follow{
+  display:inline-flex;
+  margin-top:25px;
+  padding:12px 20px;
+  border:1px solid #a6ff6780;
+  border-radius:9px;
+  color:var(--green);
+  text-decoration:none;
+  font-weight:700;
+  font-size:12px;
+  transition:.25s;
+}
+
+.instagram-follow:hover{
+  background:#a6ff6715;
+  transform:translateY(-3px);
+}
+
+@media(max-width:800px){
+  .instagram-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:520px){
+  .instagram-gallery{
+    grid-template-columns:1fr;
+  }
+}
 </style>
