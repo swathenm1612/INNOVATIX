@@ -245,13 +245,94 @@ footer{
   <h2>₹12,000</h2>
   <p>EXCITING PRIZE POOL • COMPETE. CREATE. CONQUER.</p>
 </div>
+  <section id="faq">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="eyebrow">QUICK ANSWERS</div>
+<h2>Frequently asked questions.</h2>
+</div>
+<p>Everything you need to know before joining INNOVATIX.</p>
+</div>
+
+<div class="faq-list">
+<details class="faq-item">
+<summary>When and where is INNOVATIX?</summary>
+<p>INNOVATIX ’26 2.0 takes place on 30 December 2026 at Sir C. V. Raman Hall, S & H Block, Kongu Engineering College.</p>
+</details>
+
+<details class="faq-item">
+<summary>What is the registration fee?</summary>
+<p>CSI members pay ₹200 and non-CSI members pay ₹270.</p>
+</details>
+
+<details class="faq-item">
+<summary>What is the registration deadline?</summary>
+<p>Complete your registration before 27 December 2026.</p>
+</details>
+
+<details class="faq-item">
+<summary>Can I participate individually?</summary>
+<p>Participation rules depend on the event. Please check the individual event details or contact the organisers.</p>
+</details>
+
+<details class="faq-item">
+<summary>Will transportation be available?</summary>
+<p>Transport details are provided in the Transport & Venue section of this website.</p>
+</details>
+
+<details class="faq-item">
+<summary>Whom can I contact for help?</summary>
+<p>Use the Contact the Team section or the WhatsApp contact button on this website.</p>
+</details>
+</div>
+</div>
+</section>
 <section id="fees"><div class="wrap"><div class="section-head"><div><div class="eyebrow">ENTRY PROTOCOL</div><h2>Registration details.</h2></div></div><div class="info-grid">
 <div class="info-card"><div class="eyebrow">CSI MEMBERS</div><div class="big" id="csiFee">₹200</div><p>Registration fee for CSI members.</p></div>
 <div class="info-card"><div class="eyebrow">NON-CSI MEMBERS</div><div class="big" id="nonCsiFee">₹270</div><p>Registration fee for non-CSI participants.</p></div>
-<div class="info-card"><div class="eyebrow">DEADLINE</div><div class="big" id="deadline">27 DEC</div><p>Complete registration before the deadline.</p></div>
-</div></div></section>
-<section id="transport"><div class="wrap"><div class="section-head"><div><div class="eyebrow">GET TO THE SITE</div><h2>Transport & venue.</h2></div><p>Plan your arrival at Kongu Engineering College.</p></div>
-<div class="info-card"><div class="eyebrow">VENUE</div><h3 id="venueDetail" style="font:600 20px var(--display);margin:8px 0">Sir C. V. Raman Hall</h3><p id="venueName">Kongu Engineering College</p></div><div class="transport" id="transportText"></div></div></section>
+<div class="info-card"><div class="eyebrow">DEADLINE</div><div class="big" id="deadline">27 DEC</div><p>Complete registration before the deadline.</p></div></div></div></section>
+<section id="transport">
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="eyebrow">GET TO THE SITE</div>
+<h2>Transport & venue.</h2>
+</div>
+<p>Plan your arrival at Kongu Engineering College.</p>
+</div>
+
+<div class="info-card">
+<div class="eyebrow">VENUE</div>
+<h3 id="venueDetail" style="font:600 20px var(--display);margin:8px 0">Sir C. V. Raman Hall</h3>
+<p id="venueName">Kongu Engineering College</p>
+</div>
+
+<div class="transport" id="transportText"></div>
+
+<!-- GOOGLE MAP -->
+<div class="venue-map">
+<iframe
+src="https://maps.google.com/maps?q=Kongu%20Engineering%20College%2C%20Perundurai%2C%20Tamil%20Nadu&t=&z=15&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="330"
+style="border:0"
+loading="lazy"
+allowfullscreen
+referrerpolicy="no-referrer-when-downgrade"
+title="Kongu Engineering College Map">
+</iframe>
+</div>
+
+<a class="map-link"
+href="https://www.google.com/maps/search/?api=1&query=Kongu+Engineering+College+Perundurai"
+target="_blank"
+rel="noopener noreferrer">
+OPEN DIRECTIONS IN GOOGLE MAPS ↗
+</a>
+
+</div>
+</section>
 <section id="register"><div class="wrap"><div class="register"><div><div class="eyebrow">YOUR NEXT MOVE</div><h2>Be part of the new era.</h2><p>Choose your event, complete registration and get ready to build, present, design and compete at INNOVATIX ’26 2.0.</p><div class="fees"><span class="fee-pill">CSI Members <b id="feeInlineCsi">₹200</b></span><span class="fee-pill">Non-CSI <b id="feeInlineNon">₹270</b></span></div><div class="notice" id="formNotice">Add your published Google Form URL in <b>config.js</b> under <b>formLink</b> to activate registration.</div></div><div><a class="btn register-link" href="#register">REGISTER NOW ↗</a></div></div></div></section>
 <section id="contact"><div class="wrap"><div class="section-head"><div><div class="eyebrow">NEED ASSISTANCE?</div><h2>Contact the team.</h2></div><p>Reach out to the organisers for event and registration queries.</p></div><div class="contact-grid" id="contactGrid"></div></div></section>
 </main>
@@ -557,4 +638,32 @@ footer a{color:#e6b14b !important}
   color: #f8e9d2;
   letter-spacing: 1px;
 }
+  /* FAQ SECTION */
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#0c1d12c7;overflow:hidden}
+.faq-item summary{cursor:pointer;padding:17px 20px;color:var(--text);font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-item summary:after{content:"+";color:var(--green);font-size:20px}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{padding:0 20px 17px;margin:0;color:var(--muted);font-size:13px}
+
+/* VENUE MAP */
+.venue-map{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.venue-map iframe{display:block;width:100%;height:330px;border:0}
+.map-link{display:inline-flex;margin-top:13px;color:var(--green);font-size:12px}
+
+/* WHATSAPP FLOATING BUTTON */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:1000}
+.wa-float button{border:1px solid #a6ff6780;background:#102d1b;color:#a6ff67;border-radius:30px;padding:13px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #0008}
+.wa-options{display:none;position:absolute;right:0;bottom:58px;width:230px;padding:12px;background:#0c1d12;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 30px #0008}
+.wa-options.open{display:grid;gap:9px}
+.wa-options a{color:var(--text);font-size:12px;padding:8px;border-bottom:1px solid var(--line);text-decoration:none}
+.wa-options a:hover{color:var(--green)}
+
+/* INSTAGRAM GALLERY */
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.insta-card{min-height:190px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#112b1b,#08160e);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;text-decoration:none;color:var(--text);transition:.25s}
+.insta-card:hover{transform:translateY(-5px);border-color:#a6ff6780}
+.insta-card strong{font:700 20px var(--display);color:var(--green)}
+.insta-card span{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:600px){.insta-grid{grid-template-columns:1fr}.venue-map iframe{height:260px}.wa-float{right:13px;bottom:13px}}
 </style>
