@@ -682,13 +682,38 @@ footer a{color:#e6b14b !important}
   color: #f8e9d2;
   letter-spacing: 1px;
 }
-  /* FAQ SECTION */
-.faq-list{display:grid;gap:10px}
-.faq-item{border:1px solid var(--line);border-radius:12px;background:#0c1d12c7;overflow:hidden}
-.faq-item summary{cursor:pointer;padding:17px 20px;color:var(--text);font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq-item summary:after{content:"+";color:var(--green);font-size:20px}
-.faq-item[open] summary:after{content:"−"}
-.faq-item p{padding:0 20px 17px;margin:0;color:var(--muted);font-size:13px}
+
+/* FAQ – Light sage theme */
+.faq-item {
+  background: #e5eddf !important;
+  border: 1px solid #c8d8c0 !important;
+  border-radius: 16px !important;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  color: #263d2c !important;
+  font-weight: 700;
+  padding: 24px 30px;
+}
+
+.faq-item summary::after {
+  color: #527b55 !important;
+}
+
+.faq-item p {
+  color: #405344 !important;
+  background: #f5f8f1;
+  padding: 18px 30px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.faq-item[open] {
+  background: #e5eddf !important;
+}
+
 
 /* VENUE MAP */
 .venue-map{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
