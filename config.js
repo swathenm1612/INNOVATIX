@@ -1,7 +1,7 @@
 // INNOVATIX '26 2.0 configuration
 // Replace the placeholder below with your published Google Form URL.
 window.INNOVATIX_CONFIG = {
-  formLink: "PASTE_YOUR_GOOGLE_FORM_LINK_HERE",
+  formLink: "https://forms.gle/2Vx7tfCwtLTQa3Wr8",
   registrationOpen: true,
   eventDate: "2026-12-30T08:45:00+05:30",
   eventDateLabel: "30 December 2026 (Wednesday)",
