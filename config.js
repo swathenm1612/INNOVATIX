@@ -1,7 +1,7 @@
 // INNOVATIX '26 2.0 configuration
 // Replace the placeholder below with your published Google Form URL.
 window.INNOVATIX_CONFIG = {
-  formLink: "https://docs.google.com/forms/d/e/1FAIpQLScNVnxTq4Ys5xXiAGqt11bmiR0C34t5F4Dltvm0iXumoAJ49A/viewform",
+  formLink: "PASTE_YOUR_GOOGLE_FORM_LINK_HERE",
   registrationOpen: true,
   eventDate: "2026-12-30T08:45:00+05:30",
   eventDateLabel: "30 December 2026 (Wednesday)",
@@ -14,15 +14,16 @@ window.INNOVATIX_CONFIG = {
     { name: "Athvaitha", phone: "9677511479" },
     { name: "Pratyangira", phone: "8667008384" },
     { name: "Barathram", phone: "6380564753" },
+    { name: "Kaniesh Raj", phone: "8608269338" },
     { name: "Swathe", phone: "9965233077" }
   ],
-  transport: "🚌 BUS FACILITY AVAILABLE | Perundurai Bus Stand ⇄ KEC — Morning: 7:00 AM–8:45 AM | Evening: 4:15 PM–6:30 PM",
+  transport: "Perundurai Bus Stand ⇄ KEC — Morning: 7:00 AM–8:45 AM | Evening: 4:15 PM–6:30 PM",
   events: [
     { id:"papertrail", code:"01", icon:"⌁", name:"PaperTrail", category:"Paper Presentation",
       short:"Put your research, ideas and technical thinking in the spotlight.",
       description:"Present a well-structured technical paper, explain the problem you are exploring, and communicate your approach and findings to the audience and evaluators.",
-      highlights:["Research and technical ideas","Clear explanation and presentation","Originality and subject understanding","Time: 5-7 mins" ],
-      participation:"Participation format - Either as a team of 2-3 or individual" },
+      highlights:["Research and technical ideas","Clear explanation and presentation","Originality and subject understanding"],
+      participation:"Participation format and team-size details will be announced by the organisers." },
     { id:"protopitch", code:"02", icon:"◇", name:"ProtoPitch", category:"Project Presentation",
       short:"Turn an idea into a prototype worth showing.",
       description:"Showcase a project, prototype or working concept. Explain the problem it addresses, how your solution works, and what makes your approach useful.",
