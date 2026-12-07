@@ -22,7 +22,7 @@ window.INNOVATIX_CONFIG = {
       short:"Put your research, ideas and technical thinking in the spotlight.",
       description:"Present a well-structured technical paper, explain the problem you are exploring, and communicate your approach and findings to the audience and evaluators.","Showcase a project, prototype or working concept. Explain the problem it addresses, how your solution works, and what makes your approach useful.",
       highlights:["Research and technical ideas","Clear explanation and presentation","Originality and subject understanding","Prototype or project demonstration","Problem-solving and implementation","Clarity of the project pitch"],
-      participation:"Participation format: Either as a team of 2 - 3 or Individual },
+      participation:"Participation format: Either as a team of 2 - 3 or Individual. "},
     { id:"DecodeX", code:"02", icon:"◇", name:"DecodeX", category:"Decodeing Event",
       short:"Decode the given code ",
       description:"Test your programming skills and logical thinking through decoding challenges designed to solve the problem with accuracy and efficient solutions",
