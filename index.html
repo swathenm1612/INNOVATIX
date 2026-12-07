@@ -391,7 +391,24 @@ function linkButtons(){document.querySelectorAll(".register-link").forEach(a=>{a
 function renderEvents(){$("eventGrid").innerHTML=(c.events||[]).map(e=>`<button class="event-card" data-event="${e.id}"><div class="event-top"><span class="event-icon">${e.icon||"✳"}</span><span class="event-num">${e.code||""} / 05</span></div><h3>${e.name}</h3><div class="category">${e.category}</div><p>${e.short}</p><span class="event-open">↗</span></button>`).join("");document.querySelectorAll("[data-event]").forEach(b=>b.onclick=()=>openEvent(b.dataset.event))}
 function openEvent(id){const e=(c.events||[]).find(x=>x.id===id);if(!e)return;$("detailPanel").innerHTML=`<div class="eyebrow">EVENT BRIEFING / ${e.code}</div><div class="category">${e.category}</div><h2>${e.name}</h2><p class="detail-desc">${e.description}</p><div class="detail-columns"><div class="detail-box"><h3>MISSION OBJECTIVES</h3><ul>${(e.highlights||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="detail-box"><h3>PARTICIPATION</h3><p class="detail-note">${e.participation||"Further details will be announced by the organisers."}</p><a class="btn register-link" href="${validForm()?c.formLink:"#register"}" style="margin-top:12px">REGISTER FOR THIS EVENT ↗</a></div></div>`;$("mainContent").style.display="none";$("eventDetail").classList.add("active");linkButtons();$("eventDetail").scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#event/"+id)}
 function renderSchedule(){$("scheduleList").innerHTML=(c.schedule||[]).map(s=>`<div class="schedule-row"><time>${s.time}</time><div><b>${s.name}</b><p>${s.detail||""}</p></div></div>`).join("")}
-function renderContacts(){$("contactGrid").innerHTML=(c.contacts||[]).map(x=>{let n=typeof x==="string"?x.split(" - ")[0]:x.name,p=typeof x==="string"?(x.split(" - ")[1]||""):x.phone;return `<div class="contact"><b>${n}</b><a href="tel:${(p||"").replace(/\D/g,"")}">${p||"Contact organiser"}</a></div>`}).join("")}
+
+function renderContacts(){
+  $("contactGrid").innerHTML=(c.contacts||[]).map((x,i)=>{
+    let n=typeof x==="string"?x.split(" - ")[0]:x.name;
+    let p=typeof x==="string"?(x.split(" - ")[1]||""):x.phone;
+    let tel=(p||"").replace(/\D/g,"");
+
+    return `
+      <div class="contact contact-card">
+        <span class="contact-number">0${i+1} / ORGANISER</span>
+        <h3>${n}</h3>
+        <a href="tel:${tel}">${p||"Contact organiser"} ↗</a>
+        <p>Contact for event and registration enquiries</p>
+      </div>
+    `;
+  }).join("");
+}
+
 function countdown(){let t=new Date(c.eventDate||"2026-12-30T08:45:00+05:30").getTime(),d=Math.max(0,t-Date.now()),v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};Object.entries(v).forEach(([k,n])=>$(k).textContent=String(n).padStart(2,"0"))}
 $("dateLabel").textContent=(c.eventDateLabel||"30 December 2026").toUpperCase();$("venueLabel").textContent=(c.venue||"Kongu Engineering College").toUpperCase();$("venueName").textContent=c.venue||"Kongu Engineering College";$("venueDetail").textContent=c.venueDetail||"Venue to be announced";$("transportText").textContent=c.transport||"Transport details will be announced.";
 $("csiFee").textContent=money(c.csiFee??200);$("nonCsiFee").textContent=money(c.nonCsiFee??270);$("feeInlineCsi").textContent=money(c.csiFee??200);$("feeInlineNon").textContent=money(c.nonCsiFee??270);$("deadline").textContent=c.deadline||"To be announced";
