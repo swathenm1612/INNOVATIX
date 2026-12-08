@@ -36,19 +36,17 @@ window.INNOVATIX_CONFIG = {
   // Technical events
   events: [
     {
-      id: "paper-project-presentation",
+      id: "project-presentation",
       code: "01",
       icon: "⌁",
-      name: "Paper & Project Presentation",
-      category: "Paper Presentation / Project Presentation",
-      short: "Put your research, ideas and technical thinking in the spotlight.",
-      description: "Present a well-structured technical paper or showcase a project, prototype or working concept. Explain the problem, your approach and your findings.",
+      name: "Project Presentation",
+      category: "Project Presentation",
+      short: "Showcase your project and the idea that drives it.",
+      description: "Showcase a project, prototype or working concept. Explain the problem it addresses, how your solution works, and the technical decisions behind it.",
       highlights: [
-        "Research and technical ideas",
-        "Clear explanation and presentation",
-        "Originality and subject understanding",
         "Prototype or project demonstration",
         "Problem-solving and implementation",
+        "Originality and technical understanding",
         "Clarity of the project pitch"
       ],
       participation: "Participation format: Either as a team of 2–3 or individually."
