@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INNOVATIX ’26 2.0 | Technical Symposium · CSI KEC</title>
+<meta name="description" content="INNOVATIX ’26 2.0 — a technical symposium by CSI at Kongu Engineering College on 30 December 2026. Five events, ₹12,000 prize pool. Register now.">
+<meta name="theme-color" content="#17110d">
+
+<!-- Link previews (WhatsApp, Instagram, LinkedIn, X).
+     After deploying, replace "og-image.jpg" below with the full address,
+     e.g. https://your-site.vercel.app/og-image.jpg — WhatsApp needs the full URL. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INNOVATIX ’26 2.0">
+<meta property="og:title" content="INNOVATIX ’26 2.0 — Technical Symposium">
+<meta property="og:description" content="30 December 2026 · Kongu Engineering College · 5 events · ₹12,000 prize pool. Register now.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= INNOVATIX ’26 2.0 — single stylesheet ================= */
+:root{
+  --paper:#f7f0e2;      /* page background */
+  --card:#fff8eb;       /* card background */
+  --ink:#211a16;        /* main text + borders */
+  --red:#b63a2d;        /* accent */
+  --wine:#6b263b;       /* secondary accent */
+  --gold:#d99b18;
+  --sage:#6d8275;
+  --forest:#082f29;
+  --night:#17110d;      /* nav */
+  --muted:#806f5c;
+  --line:rgba(33,26,22,.22);
+  --title:"Anton",Impact,"Arial Narrow",sans-serif;
+  --serif:"DM Serif Display",Georgia,serif;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px;background:var(--paper)}
+body{
+  margin:0;color:var(--ink);font-family:var(--body);line-height:1.6;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(115,91,61,.16) .8px,transparent .8px);
+  background-size:22px 22px;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%}
+.wrap{width:min(92vw,1280px);margin:auto}
+.eyebrow{font:900 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:2000}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;font:900 12px var(--body);letter-spacing:.02em;cursor:pointer;
+  background:var(--red);color:#fff8ec;border:2px solid var(--ink);border-radius:0;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.is-closed{opacity:.55;pointer-events:none}
+
+/* ---------- navigation ---------- */
+nav{position:sticky;top:0;z-index:1000;height:72px;background:var(--night);color:#f4e8d4;border-bottom:2px solid #3b2c20;box-shadow:0 5px 18px rgba(20,12,8,.16)}
+nav .wrap{width:min(92vw,1180px)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font:700 16px var(--display);letter-spacing:.04em;color:#f4e8d4}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--red);color:#fff}
+.brand small{display:block;font:9px var(--mono);color:#a7988a;letter-spacing:.1em}
+.nav-links{display:flex;gap:25px}
+.nav-links a{color:#f4e8d4;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.nav-links a:hover{color:#e6a91e}
+.nav-cta{box-shadow:none;border-color:#e85b47}
+.nav-cta:hover{box-shadow:none}
+.menu{display:none;background:none;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 11px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 72px);padding:38px 0 64px;display:flex;align-items:center;overflow:hidden}
+.hero:before{
+  content:"";position:absolute;left:-110px;top:34%;width:340px;height:340px;pointer-events:none;
+  border:2px solid rgba(109,130,117,.18);border-radius:50%;
+  box-shadow:0 0 0 24px rgba(109,130,117,.035),0 0 0 48px rgba(109,130,117,.025);
+}
+.hero:after{content:"✳";position:absolute;right:5%;top:19%;color:rgba(182,58,45,.22);font-size:clamp(5rem,12vw,11rem);transform:rotate(15deg);pointer-events:none}
+.hero > .wrap{width:min(94vw,1320px);position:relative;z-index:1}
+.hero-content{display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.logo-strip{
+  display:grid;grid-template-columns:minmax(165px,230px) minmax(340px,520px) minmax(190px,275px);
+  justify-content:center;align-items:center;gap:20px;width:100%;max-width:1120px;margin:0 auto 42px;
+}
+.logo-tile{height:112px;padding:12px 18px;display:flex;align-items:center;justify-content:center;background:#fffaf0;border:2px solid #2a211b;box-shadow:6px 6px 0 rgba(33,26,22,.17)}
+.logo-tile img{display:block;width:100%;height:100%;object-fit:contain}
+
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:30px;background:#fbf8f1;color:var(--red);font:900 11px var(--mono);letter-spacing:.2em}
+.dot{width:7px;height:7px;border-radius:50%;background:#2f9e57;box-shadow:0 0 10px rgba(47,158,87,.6)}
+.status.closed .dot{background:#9a8f84;box-shadow:none}
+.hero .eyebrow{margin-top:25px;letter-spacing:.2em}
+
+.hero-title{
+  display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;
+  margin:18px auto 20px;font-family:var(--title);font-weight:400;
+  font-size:clamp(4.6rem,12.5vw,12.5rem);line-height:.9;letter-spacing:-.02em;
+  text-transform:uppercase;text-shadow:5px 5px 0 rgba(33,26,22,.16);
+}
+.title-main{white-space:nowrap;color:var(--ink)}
+.title-mark{color:var(--red);font-size:.43em;vertical-align:top;margin-left:.06em}
+.title-accent{color:var(--sage);font-size:.7em;margin-left:.16em;white-space:nowrap;text-shadow:4px 4px 0 rgba(33,26,22,.14)}
+.hero-desc{max-width:780px;color:#766651;font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.65;margin:8px auto 22px}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:18px auto 24px}
+
+.countdown{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;width:min(100%,980px);margin:24px auto 0}
+.count{min-height:116px;padding:15px 12px;display:flex;flex-direction:column;justify-content:center;background:#fff8ec;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(33,26,22,.16)}
+.count b{display:block;font:700 clamp(2.5rem,4.4vw,4.4rem)/1.05 var(--display);color:var(--red)}
+.count span{display:block;margin-top:7px;font:900 10px var(--mono);letter-spacing:.18em;color:var(--muted)}
+.count:first-child{min-height:140px;background:var(--forest)}
+.count:first-child b{font-size:clamp(4rem,7vw,6.6rem);line-height:.98;color:#fff1d9}
+.count:first-child span{font-size:12px;color:#e5b84e}
+.countdown.ended{grid-template-columns:1fr}
+.countdown.ended .count{min-height:120px;background:var(--forest)}
+.countdown.ended .count b{font-family:var(--title);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);color:#fff1d9;letter-spacing:.01em}
+.countdown.ended .count span{color:#e5b84e}
+
+.hero-meta{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:1050px;margin:28px auto 0;padding:17px 0;border-top:1px solid rgba(33,26,22,.25);border-bottom:1px solid rgba(33,26,22,.25)}
+.meta-item{padding:0 24px;border-right:1px dashed rgba(33,26,22,.25);font:10px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.meta-item:last-child{border-right:0}
+.meta-item b{display:block;margin-top:4px;font:700 13px var(--body);letter-spacing:0;color:var(--ink);text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,8vw,112px) 0}
+section.tint{background:rgba(255,250,240,.5)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:34px;padding-bottom:16px;border-bottom:1px solid rgba(33,26,22,.25)}
+.section-head h2{margin:8px 0 0;font:italic 400 clamp(2.1rem,4vw,3.7rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.section-head p{margin:0;max-width:440px;color:var(--muted);font-size:12px}
+
+/* ---------- event cards ---------- */
+.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.event-card{
+  position:relative;display:block;min-height:300px;padding:26px 24px;overflow:hidden;
+  background:var(--card);color:var(--ink);border:2px solid var(--ink);
+  box-shadow:7px 7px 0 var(--sage);transform:rotate(-.6deg);transition:transform .2s,box-shadow .2s;
+}
+.event-card:nth-child(2n){transform:rotate(.65deg);box-shadow:7px 7px 0 var(--red)}
+.event-card:nth-child(3n){box-shadow:7px 7px 0 var(--gold)}
+.event-card:hover{transform:translateY(-7px) rotate(0);box-shadow:11px 12px 0 var(--ink)}
+.event-card:after{content:"";position:absolute;width:130px;height:130px;right:-45px;bottom:-55px;border:1px solid rgba(107,38,59,.13);border-radius:50%;transition:transform .3s}
+.event-card:hover:after{transform:scale(1.5)}
+.event-top{display:flex;justify-content:space-between;align-items:center}
+.event-icon{width:58px;height:58px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;background:#f1e2c8;color:var(--red);font:500 1.35rem var(--mono)}
+.event-num{font:900 10px var(--mono);letter-spacing:.12em;color:var(--red)}
+.event-card h3{margin:22px 0 2px;font:700 1.55rem var(--display);color:var(--ink)}
+.category{font:900 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.event-card p{max-width:290px;margin:9px 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.event-open{position:absolute;right:18px;bottom:15px;font-size:18px;color:var(--red)}
+
+/* ---------- event detail view ---------- */
+.detail{display:none;min-height:70vh;padding:48px 0 85px}
+.detail.active{display:block}
+.detail-back{display:inline-flex;gap:8px;margin-bottom:25px;font:700 11px var(--mono);color:var(--wine)}
+.detail-panel{position:relative;overflow:hidden;padding:clamp(23px,5vw,52px);background:linear-gradient(145deg,#fbf8f1,#eee8dc);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--sage)}
+.detail-panel:after{content:"";position:absolute;right:-100px;top:-120px;width:350px;height:350px;border:1px solid rgba(107,38,59,.14);border-radius:50%;box-shadow:0 0 0 40px rgba(107,38,59,.025)}
+.detail-panel > *{position:relative;z-index:1}
+.detail-panel h2{margin:12px 0;font:400 clamp(38px,7vw,72px)/1 var(--title);letter-spacing:.005em;text-transform:uppercase}
+.detail-desc{max-width:720px;color:#5f5b55;font-size:15px}
+.detail-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:32px}
+.detail-box{padding:19px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
+.detail-box h3{margin:0 0 12px;font:700 14px var(--display);color:var(--wine)}
+.detail-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
+.detail-box li{margin:8px 0}
+.detail-note{color:var(--muted);font-size:13px}
+
+/* ---------- schedule ---------- */
+.schedule-row{display:grid;grid-template-columns:120px 1fr;gap:17px;padding:17px 18px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
+.schedule-row + .schedule-row{margin-top:-1.5px}
+.schedule-row time{font:500 12px var(--mono);color:var(--red)}
+.schedule-row b{font:700 15px var(--display)}
+.schedule-row p{margin:3px 0 0;color:var(--muted);font-size:13px}
+
+/* ---------- prize banner ---------- */
+.prize-section{padding:clamp(40px,5vw,64px) 0}
+.prize-banner{max-width:850px;margin:auto;padding:28px 20px;text-align:center;color:#fff8e9;background:linear-gradient(120deg,#351421,#70283d,#351421);border:1px solid #d6ad65;border-radius:18px;box-shadow:0 12px 30px rgba(53,20,33,.2)}
+.prize-label{font-size:12px;font-weight:800;letter-spacing:4px;color:#e9c77e}
+.prize-banner h2{margin:10px 0 5px;font:700 clamp(38px,6vw,65px)/1.1 var(--display);color:#f5d58b}
+.prize-banner p{margin:0;font-size:14px;letter-spacing:1px;color:#f8e9d2}
+
+/* ---------- FAQ ---------- */
+.faq-item{margin-bottom:14px;overflow:hidden;background:#e5eddf;border:1px solid #c8d8c0;border-radius:16px}
+.faq-item summary{padding:22px 30px;cursor:pointer;font-weight:700;color:#263d2c;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font:500 20px/1 var(--mono);color:#527b55;transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{margin:0;padding:18px 30px;line-height:1.7;color:#405344;background:#f5f8f1}
+
+/* ---------- registration info ---------- */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-card{padding:21px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
+.info-card .big{margin:7px 0;font:700 31px var(--display);color:var(--wine)}
+.info-card h3{margin:8px 0;font:600 20px var(--display)}
+.info-card p{margin:0;font-size:13px;color:var(--muted)}
+
+/* ---------- transport ---------- */
+.transport{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 34px;margin-top:15px;padding:17px 20px;font-size:13px;color:#514c48;background:linear-gradient(135deg,#e5e9df,#f8f2e8);border:1px solid rgba(107,38,59,.32);border-radius:12px;box-shadow:0 8px 24px rgba(62,48,42,.05)}
+.transport span{display:block;font:900 10px var(--mono);letter-spacing:.14em;color:var(--wine);text-transform:uppercase}
+.transport b{font-weight:700;color:var(--ink)}
+.venue-map{margin-top:20px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
+.venue-map iframe{display:block;width:100%;height:330px;border:0}
+.map-link{display:inline-flex;margin-top:13px;font:700 12px var(--mono);color:var(--wine)}
+.map-link:hover{text-decoration:underline}
+
+/* ---------- register ---------- */
+.register{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;padding:clamp(23px,5vw,45px);background:linear-gradient(125deg,#e4e8de,#f8f2e8);border:1px solid rgba(107,38,59,.25);border-radius:18px;box-shadow:0 12px 35px rgba(62,48,42,.06)}
+.register h2{margin:8px 0;font:600 clamp(28px,4vw,42px) var(--display)}
+.register p{max-width:570px;color:#6e6a62;font-size:13px}
+.fees{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.fee-pill{padding:9px 13px;font-size:12px;color:#514c48;background:rgba(255,255,255,.45);border:1px solid rgba(104,121,108,.25);border-radius:9px}
+.fee-pill b{margin-left:7px;font:700 18px var(--display);color:var(--wine)}
+.notice{display:none;margin-top:13px;padding:11px 13px;font-size:12px;color:var(--wine);background:rgba(107,38,59,.06);border:1px solid rgba(107,38,59,.25);border-radius:9px}
+.notice.show{display:block}
+
+/* ---------- instagram ---------- */
+.instagram-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.instagram-gallery .instagram-media{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;height:540px !important;overflow:hidden !important}
+.instagram-follow{display:inline-flex;margin-top:28px;font:700 13px var(--mono);letter-spacing:.06em;color:var(--wine)}
+.instagram-follow:hover{text-decoration:underline}
+
+/* ---------- contacts ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:45px}
+.contact-card{display:flex;flex-direction:column;justify-content:center;min-height:225px;padding:35px 28px;background:#fffaf0;border:1.5px solid #29251f;box-shadow:7px 7px 0 #d9d2c3;transition:transform .3s,box-shadow .3s,background .3s}
+.contact-card:hover{transform:translateY(-9px);box-shadow:11px 13px 0 #c4d4b9;background:#e8efdf}
+.contact-number{margin-bottom:18px;font-size:11px;font-weight:800;letter-spacing:2px;color:#a34838}
+.contact-card h3{margin:0 0 14px;font:700 clamp(24px,2vw,32px) var(--display);color:#25221e}
+.contact-card a{width:fit-content;font:500 clamp(17px,1.5vw,21px) var(--mono);color:#795044}
+.contact-card a:hover{color:#24723d;text-decoration:underline}
+.contact-card p{margin-top:17px;font-size:13px;color:#807568}
+
+/* ---------- footer ---------- */
+footer{padding:60px 0 24px;background:var(--forest);color:#e9ddc8;font:10px var(--mono);letter-spacing:.07em}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:20px;border-top:1px solid rgba(238,222,194,.18)}
+footer a{color:#e6b14b}
+
+/* ================= responsive ================= */
+@media(max-width:1000px){
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .event-grid,.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section-head{flex-direction:column;align-items:start}
+}
+@media(max-width:800px){
+  .menu{display:block}
+  .nav-cta{display:none}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:16px;padding:18px 22px;background:var(--night);border-bottom:1px solid #55412f}
+  .nav-links.open{display:flex}
+  .info-grid,.detail-columns,.register{grid-template-columns:1fr}
+  .transport{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  nav{height:62px}
+  .nav-links{top:60px}
+  .brand{font-size:13px}
+  .hero{min-height:0;padding:28px 0 50px}
+  .hero:after{top:auto;bottom:6%;right:-4%;font-size:6rem}
+  .logo-strip{grid-template-columns:.95fr 1.55fr 1.05fr;gap:8px;margin-bottom:28px}
+  .logo-tile{height:76px;padding:7px;box-shadow:3px 3px 0 rgba(33,26,22,.15)}
+  .hero-title{font-size:clamp(3.4rem,16vw,5.4rem);line-height:.95}
+  .hero-desc{font-size:1rem;padding:0 6px}
+  .countdown{grid-template-columns:repeat(3,1fr);gap:8px}
+  .count:first-child{grid-column:1 / -1;min-height:120px}
+  .count{min-height:92px;padding:10px 6px;box-shadow:3px 3px 0 rgba(33,26,22,.14)}
+  .count b{font-size:clamp(2rem,9vw,3rem)}
+  .count:first-child b{font-size:clamp(3.7rem,16vw,5rem)}
+  .count span{font-size:.62rem;letter-spacing:.1em}
+  .hero-meta{gap:12px}
+  .meta-item{padding:0 8px;border:0}
+  section{padding:58px 0}
+  .event-grid,.contact-grid{grid-template-columns:1fr;gap:18px}
+  .event-card,.event-card:nth-child(2n){transform:none;min-height:240px}
+  .instagram-gallery{grid-template-columns:1fr;max-width:420px;margin:auto}
+  .schedule-row{grid-template-columns:86px 1fr;gap:9px}
+  .contact-card{min-height:190px;padding:28px 24px}
+  .register .btn{width:100%}
+  .footer-inner{flex-direction:column;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#events">Skip to events</a>
+
+<nav aria-label="Main"><div class="wrap nav-inner">
+  <a class="brand" href="#home"><span class="brand-mark">IX</span><span>INNOVATIX <small>’26 2.0 / TECHNICAL SYMPOSIUM</small></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#transport">Transport</a><a href="#register">Register</a><a class="ig-link" href="https://www.instagram.com/csi_kec/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn nav-cta register-link" href="#register">REGISTER NOW ↗</a>
+  <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+</div></nav>
+
+<main id="mainContent">
+
+<header class="hero" id="home"><div class="wrap"><div class="hero-content">
+  <div class="logo-strip" aria-label="Organised by">
+    <div class="logo-tile"><img src="csi-logo.webp" width="234" height="240" alt="Computer Society of India"></div>
+    <div class="logo-tile"><img src="kec-logo.webp" width="1100" height="380" alt="Kongu Engineering College"></div>
+    <div class="logo-tile"><img src="qs-i-gauge-logo.webp" width="275" height="100" alt="QS I-GAUGE"></div>
+  </div>
+  <div class="status" id="status"><span class="dot"></span> <span id="statusText">SYSTEM ONLINE · REGISTRATION OPEN</span></div>
+  <div class="eyebrow">COMPUTER SOCIETY OF INDIA · KONGU ENGINEERING COLLEGE</div>
+  <h1 class="hero-title"><span class="title-main">INNOVATIX<span class="title-mark">’26</span></span><span class="title-accent">2.0</span></h1>
+  <p class="hero-desc">A technical extravaganza for bold ideas and future-ready minds. Enter the arena of projects, prototypes, code, design and generative intelligence.</p>
+  <div class="hero-actions"><a class="btn register-link" href="#register">SECURE YOUR SPOT ↗</a><a class="btn" href="#events">EXPLORE EVENTS ↓</a></div>
+  <div class="countdown" id="countdown" aria-live="polite">
+    <div class="count"><b id="days">--</b><span>DAYS</span></div>
+    <div class="count"><b id="hours">--</b><span>HOURS</span></div>
+    <div class="count"><b id="minutes">--</b><span>MINUTES</span></div>
+    <div class="count"><b id="seconds">--</b><span>SECONDS</span></div>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item">DATE<b id="dateLabel">30 December 2026 (Wednesday)</b></div>
+    <div class="meta-item">LOCATION<b id="venueLabel">Kongu Engineering College</b></div>
+    <div class="meta-item">FORMAT<b>In-person symposium</b></div>
+  </div>
+</div></div></header>
+
+<section id="events"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow" id="eventsEyebrow">CHOOSE YOUR ARENA / 05 EVENTS</div><h2>Enter the competition.</h2></div><p>Select an event to open its briefing, explore what it involves and continue directly to registration.</p></div>
+  <div class="event-grid" id="eventGrid"></div>
+</div></section>
+
+<section id="schedule" class="tint"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">MISSION TIMELINE</div><h2>Event-day schedule.</h2></div><p>Indicative schedule. Confirm final session times with the organisers.</p></div>
+  <div class="schedule" id="scheduleList"></div>
+</div></section>
+
+<div class="prize-section"><div class="wrap"><div class="prize-banner">
+  <div class="prize-label">🏆 THE COMPETITION REWARDS</div>
+  <h2 id="prizePool">₹12,000</h2>
+  <p>EXCITING PRIZE POOL • COMPETE. CREATE. CONQUER.</p>
+</div></div></div>
+
+<section id="faq"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">QUICK ANSWERS</div><h2>Frequently asked questions.</h2></div><p>Everything you need to know before joining INNOVATIX.</p></div>
+  <div class="faq-list" id="faqList"></div>
+</div></section>
+
+<section id="fees" class="tint"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">ENTRY PROTOCOL</div><h2>Registration details.</h2></div></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="eyebrow">CSI MEMBERS</div><div class="big" id="csiFee">₹200</div><p>Registration fee for CSI members.</p></div>
+    <div class="info-card"><div class="eyebrow">NON-CSI MEMBERS</div><div class="big" id="nonCsiFee">₹270</div><p>Registration fee for non-CSI participants.</p></div>
+    <div class="info-card"><div class="eyebrow">DEADLINE</div><div class="big" id="deadline">27 December 2026</div><p>Complete registration before the deadline.</p></div>
+  </div>
+</div></section>
+
+<section id="transport"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">GET TO THE SITE</div><h2>Transport &amp; venue.</h2></div><p>Plan your arrival at Kongu Engineering College.</p></div>
+  <div class="info-card">
+    <div class="eyebrow">VENUE</div>
+    <h3 id="venueDetail">Sir C. V. Raman Hall, S &amp; H Block</h3>
+    <p id="venueName">Kongu Engineering College</p>
+  </div>
+  <div class="transport" id="transportText"></div>
+  <div class="venue-map">
+    <iframe src="https://maps.google.com/maps?q=Kongu%20Engineering%20College%2C%20Perundurai%2C%20Tamil%20Nadu&amp;z=15&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Map of Kongu Engineering College"></iframe>
+  </div>
+  <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kongu+Engineering+College+Perundurai" target="_blank" rel="noopener noreferrer">OPEN DIRECTIONS IN GOOGLE MAPS ↗</a>
+</div></section>
+
+<section id="register" class="tint"><div class="wrap"><div class="register">
+  <div>
+    <div class="eyebrow">YOUR NEXT MOVE</div>
+    <h2>Be part of the new era.</h2>
+    <p>Choose your event, complete registration and get ready to build, present, design and compete at INNOVATIX ’26 2.0.</p>
+    <div class="fees"><span class="fee-pill">CSI Members <b id="feeInlineCsi">₹200</b></span><span class="fee-pill">Non-CSI <b id="feeInlineNon">₹270</b></span></div>
+    <div class="notice" id="formNotice">The registration form will be available soon. Please contact the organisers below for help.</div>
+  </div>
+  <div><a class="btn register-link" href="#register">REGISTER NOW ↗</a></div>
+</div></div></section>
+
+<section id="instagram"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">FOLLOW OUR JOURNEY</div><h2>INNOVATIX on Instagram.</h2></div><p>Discover our latest updates, reels and event moments.</p></div>
+  <div class="instagram-gallery" id="igGallery"></div>
+  <div style="text-align:center"><a class="instagram-follow ig-link" id="igFollow" href="https://www.instagram.com/csi_kec/" target="_blank" rel="noopener noreferrer">FOLLOW @CSI_KEC ON INSTAGRAM ↗</a></div>
+</div></section>
+
+<section id="contact" class="tint"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">NEED ASSISTANCE?</div><h2>Contact the team.</h2></div><p>Reach out to the organisers for event and registration queries.</p></div>
+  <div class="contact-grid" id="contactGrid"></div>
+</div></section>
+
+</main>
+
+<section class="detail" id="eventDetail" aria-live="polite"><div class="wrap">
+  <a href="#events" class="detail-back">← BACK TO ALL EVENTS</a>
+  <div class="detail-panel" id="detailPanel"></div>
+</div></section>
+
+<footer><div class="wrap footer-inner"><span>© 2026 INNOVATIX ’26 2.0 · CSI KEC</span><span>STAY CURIOUS. BUILD WHAT'S NEXT.</span></div></footer>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const c = window.INNOVATIX_CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const money = n => "₹" + Number(n).toLocaleString("en-IN");
+  const pad = n => String(n).padStart(2, "0");
+  const events = c.events || [];
+  const t = c.transport || {};
+  const formOK = typeof c.formLink === "string" && /^https?:\/\//i.test(c.formLink) && !c.formLink.includes("PASTE_YOUR");
+  const regOpen = () => c.registrationOpen !== false &&
+    (!c.registrationCloses || Date.now() < new Date(c.registrationCloses).getTime());
+
+  /* ---- registration buttons + status badge ---- */
+  function linkButtons() {
+    const open = regOpen();
+    document.querySelectorAll(".register-link").forEach(a => {
+      if (!open) {
+        a.textContent = "REGISTRATION CLOSED";
+        a.removeAttribute("href"); a.classList.add("is-closed"); a.setAttribute("aria-disabled", "true");
+        return;
+      }
+      if (formOK) { a.href = c.formLink; a.target = "_blank"; a.rel = "noopener"; }
+      else {
+        a.href = "#register";
+        a.onclick = () => $("formNotice").classList.add("show");
+      }
+    });
+    $("statusText").textContent = open ? "SYSTEM ONLINE · REGISTRATION OPEN" : "REGISTRATION CLOSED";
+    $("status").classList.toggle("closed", !open);
+  }
+
+  /* ---- events ---- */
+  const total = pad(events.length);
+  function renderEvents() {
+    $("eventsEyebrow").textContent = `CHOOSE YOUR ARENA / ${total} EVENTS`;
+    $("eventGrid").innerHTML = events.map((e, i) => `
+      <a class="event-card" href="#event/${encodeURIComponent(e.id)}">
+        <div class="event-top"><span class="event-icon" aria-hidden="true">${esc(e.icon || "✳")}</span><span class="event-num">${esc(e.code || pad(i + 1))} / ${total}</span></div>
+        <h3>${esc(e.name)}</h3>
+        <div class="category">${esc(e.category)}</div>
+        <p>${esc(e.short)}</p>
+        <span class="event-open" aria-hidden="true">↗</span>
+      </a>`).join("");
+  }
+  function findEvent(id) {
+    id = decodeURIComponent(id || "").toLowerCase();
+    return events.find(e => String(e.id).toLowerCase() === id);
+  }
+  function renderDetail(e) {
+    $("detailPanel").innerHTML = `
+      <div class="eyebrow">EVENT BRIEFING / ${esc(e.code)}</div>
+      <div class="category">${esc(e.category)}</div>
+      <h2>${esc(e.name)}</h2>
+      <p class="detail-desc">${esc(e.description)}</p>
+      <div class="detail-columns">
+        <div class="detail-box"><h3>MISSION OBJECTIVES</h3><ul>${(e.highlights || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="detail-box"><h3>PARTICIPATION</h3>
+          <p class="detail-note">${esc(e.participation || "Further details will be announced by the organisers.")}</p>
+          <a class="btn register-link" href="#register" style="margin-top:12px">REGISTER FOR THIS EVENT ↗</a>
+        </div>
+      </div>`;
+    linkButtons();
+  }
+
+  /* ---- simple router: #event/<id> shows a briefing, anything else shows the main page ---- */
+  function route() {
+    const h = location.hash;
+    const e = h.startsWith("#event/") ? findEvent(h.slice(7)) : null;
+    if (e) {
+      renderDetail(e);
+      $("mainContent").hidden = true;
+      $("eventDetail").classList.add("active");
+      document.title = `${e.name} | INNOVATIX ’26 2.0`;
+      window.scrollTo(0, 0);
+    } else {
+      const wasDetail = $("eventDetail").classList.contains("active");
+      $("eventDetail").classList.remove("active");
+      $("mainContent").hidden = false;
+      document.title = "INNOVATIX ’26 2.0 | Technical Symposium · CSI KEC";
+      const target = h.length > 1 && !h.startsWith("#event/") && document.getElementById(h.slice(1));
+      if (wasDetail || target) (target || $("events")).scrollIntoView();
+    }
+  }
+
+  /* ---- schedule, contacts, FAQ, misc content ---- */
+  function renderSchedule() {
+    $("scheduleList").innerHTML = (c.schedule || []).map(s =>
+      `<div class="schedule-row"><time>${esc(s.time)}</time><div><b>${esc(s.name)}</b><p>${esc(s.detail)}</p></div></div>`).join("");
+  }
+  function renderContacts() {
+    $("contactGrid").innerHTML = (c.contacts || []).map((x, i) => {
+      const tel = String(x.phone || "").replace(/\D/g, "");
+      return `<div class="contact-card">
+        <span class="contact-number">${pad(i + 1)} / ORGANISER</span>
+        <h3>${esc(x.name)}</h3>
+        ${tel ? `<a href="tel:+91${tel.slice(-10)}">${esc(x.phone)} ↗</a>` : ""}
+        <p>Contact for event and registration enquiries</p>
+      </div>`;
+    }).join("");
+  }
+  function renderTransport() {
+    $("transportText").innerHTML = `
+      <div><span>Route</span><b>${esc(t.route || "Details will be announced")}</b></div>
+      ${t.morning ? `<div><span>Morning</span><b>${esc(t.morning)}</b></div>` : ""}
+      ${t.evening ? `<div><span>Evening</span><b>${esc(t.evening)}</b></div>` : ""}`;
+  }
+  function renderFaq() {
+    const where = [c.venueDetail, c.venue].filter(Boolean).join(", ");
+    const names = (c.contacts || []).map(x => x.name).join(", ");
+    const list = [
+      ["When and where is INNOVATIX?", `INNOVATIX ’26 2.0 takes place on ${c.eventDateLabel || "the event day"} at ${where}.`],
+      ["What is the registration fee?", `CSI members pay ${money(c.csiFee)} and non-CSI participants pay ${money(c.nonCsiFee)}.`],
+      ["What is the registration deadline?", `Complete your registration before ${c.deadline || "the deadline"}.`],
+      ["Can I participate individually?", "It depends on the event. Open any event above to see its participation format, or contact the organisers."],
+      ["Will transportation be available?", t.route
+        ? `Yes. Buses run on the ${t.route} route${t.morning ? ` in the morning (${t.morning})` : ""}${t.evening ? ` and in the evening (${t.evening})` : ""}.`
+        : "Transport details will be announced soon."],
+      ["Whom can I contact for help?", `Reach out to our organisers${names ? ` (${names})` : ""} — their numbers are in the Contact section below.`]
+    ];
+    $("faqList").innerHTML = list.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  }
+  function renderInstagram() {
+    const ig = c.instagram || {};
+    if (ig.profile) document.querySelectorAll(".ig-link").forEach(a => a.href = ig.profile);
+    if (ig.handle) $("igFollow").textContent = `FOLLOW ${ig.handle.toUpperCase()} ON INSTAGRAM ↗`;
+    const reels = ig.reels || [];
+    if (!reels.length) { $("instagram").hidden = true; return; }
+    $("igGallery").innerHTML = reels.map(u =>
+      `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">View this post on Instagram</a></blockquote>`).join("");
+    const s = document.createElement("script"); s.async = true; s.src = "https://www.instagram.com/embed.js";
+    document.body.appendChild(s);
+  }
+
+  /* ---- countdown ---- */
+  let timer;
+  function countdown() {
+    const start = new Date(c.eventDate).getTime(), end = new Date(c.eventEnds || c.eventDate).getTime(), now = Date.now();
+    if (now >= start) {
+      clearInterval(timer);
+      const live = now < end;
+      $("countdown").classList.add("ended");
+      $("countdown").innerHTML = `<div class="count"><b>${live ? "WE ARE LIVE!" : "THAT’S A WRAP!"}</b><span>${live ? "INNOVATIX ’26 2.0 IS HAPPENING NOW" : "THANK YOU FOR BEING PART OF INNOVATIX ’26 2.0"}</span></div>`;
+      if (live) timer = setTimeout(countdown, end - now + 1000);
+      return;
+    }
+    const d = start - now;
+    $("days").textContent = pad(Math.floor(d / 864e5));
+    $("hours").textContent = pad(Math.floor(d / 36e5) % 24);
+    $("minutes").textContent = pad(Math.floor(d / 6e4) % 60);
+    $("seconds").textContent = pad(Math.floor(d / 1e3) % 60);
+  }
+
+  /* ---- fill static values from config ---- */
+  if (c.eventDateLabel) $("dateLabel").textContent = c.eventDateLabel;
+  if (c.venue) { $("venueLabel").textContent = c.venue; $("venueName").textContent = c.venue; }
+  if (c.venueDetail) $("venueDetail").textContent = c.venueDetail;
+  if (c.deadline) $("deadline").textContent = c.deadline;
+  if (c.prizePool) $("prizePool").textContent = money(c.prizePool);
+  ["csiFee", "feeInlineCsi"].forEach(id => $(id).textContent = money(c.csiFee ?? 200));
+  ["nonCsiFee", "feeInlineNon"].forEach(id => $(id).textContent = money(c.nonCsiFee ?? 270));
+
+  renderEvents(); renderSchedule(); renderContacts(); renderTransport(); renderFaq(); renderInstagram();
+  linkButtons(); countdown(); timer = setInterval(countdown, 1000);
+  // re-check registration status every minute so it closes on time even if the page stays open
+  setInterval(linkButtons, 60000);
+
+  /* ---- mobile menu ---- */
+  const menu = $("menuBtn"), links = $("navLinks");
+  menu.onclick = () => { const open = links.classList.toggle("open"); menu.setAttribute("aria-expanded", open); };
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }));
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
