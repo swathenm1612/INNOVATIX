@@ -1,5 +1,6 @@
 INNOVATIX '26 2.0 WEBSITE
 
+
 Files to upload (all in the same folder of your GitHub repository):
 - index.html              the website (layout, styles and script)
 - config.js               ALL editable content: form link, dates, fees, venue, transport, contacts, events, schedule, Instagram reels
@@ -24,3 +25,18 @@ After the first deploy on Vercel:
 Fees: CSI ₹200; non-CSI ₹270. Prize pool ₹12,000.
 Rules for CodeQuest, PixelForge and PromptCraft are still "to be announced" — update their
 "participation" text in config.js when the organisers confirm them.
+
+Files:
+- index.html: responsive Doomsday-themed site, event cards, detail views, countdown, fees, schedule, transport and contacts.
+- config.js: editable site content and registration link.
+
+Before publishing:
+1. Open config.js.
+2. Replace PASTE_YOUR_GOOGLE_FORM_LINK_HERE with the actual published Google Form URL.
+3. Verify venue, schedule, transport timings, deadline and contact numbers.
+4. Upload index.html and config.js together to the same folder in your GitHub repository, then redeploy on Vercel.
+
+Latest fees used: CSI ₹200; non-CSI ₹270.
+Event-specific rules/team sizes were not provided, so the detail pages state that these will be announced by the organisers.
+The schedule is a suggested draft based on the earlier information; verify it before publishing.
+
