@@ -39,7 +39,7 @@ window.INNOVATIX_CONFIG = {
       id: "project-presentation",
       code: "01",
       icon: "⌁",
-      name: "Project Presentation,
+      name: "Project Presentation",
       category: "Project Presentation",
       short: "Showcase your project and the idea that drives it.",
       description: "Showcase a project, prototype or working concept. Explain the problem it addresses, how your solution works, and the technical decisions behind it.",
