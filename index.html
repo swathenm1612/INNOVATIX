@@ -184,6 +184,35 @@ section.tint{background:rgba(255,250,240,.5)}
 .detail-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
 .detail-box li{margin:8px 0}
 .detail-note{color:var(--muted);font-size:13px}
+.detail-tagline{margin:0 0 10px;font:italic 400 clamp(1.2rem,2.2vw,1.6rem)/1.3 var(--serif);color:var(--wine)}
+.detail-main{display:grid;gap:22px}
+.detail-aside{display:grid;gap:22px;align-content:start}
+.fact-list{display:grid;grid-template-columns:minmax(120px,170px) 1fr;margin:0;border-top:1px solid var(--line)}
+.fact-list dt,.fact-list dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.fact-list dt{font:900 10px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);padding-right:12px}
+.fact-list dd{color:var(--ink)}
+.detail-box p{margin:0;color:#5f5b55;font-size:13.5px}
+.detail-box ul.chips,.detail-box ul.event-contacts{padding-left:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{margin:0;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink);background:#f1e2c8;border:1.5px solid var(--ink)}
+.register-box{background:var(--forest);color:#fff1d9;border-color:var(--ink)}
+.register-box h3{color:#e5b84e}
+.register-box p{color:#e9ddc8}
+.register-box .btn{width:100%;margin-top:14px;font-size:13px;padding:14px 18px}
+.fee-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(238,222,194,.25);font-size:13px}
+.fee-line b{color:#f5d58b}
+.event-contacts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.event-contacts li{margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--ink)}
+.event-contacts a{font:500 13px var(--mono);color:var(--wine)}
+.event-contacts a:hover{text-decoration:underline}
+.reg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+.reg-card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
+.reg-card .event-num{display:block}
+.reg-card b{font:700 17px/1.2 var(--display);color:var(--ink)}
+.reg-card span.cat{font-size:11.5px;color:var(--muted);flex:1}
+.reg-card .btn{margin-top:8px;padding:10px 12px;font-size:11px}
+.reg-card .more{font:700 10px var(--mono);letter-spacing:.08em;color:var(--wine);text-align:center}
+.reg-card .more:hover{text-decoration:underline}
 
 /* ---------- schedule ---------- */
 .schedule-row{display:grid;grid-template-columns:120px 1fr;gap:17px;padding:17px 18px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
@@ -224,7 +253,7 @@ section.tint{background:rgba(255,250,240,.5)}
 .map-link:hover{text-decoration:underline}
 
 /* ---------- register ---------- */
-.register{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;padding:clamp(23px,5vw,45px);background:linear-gradient(125deg,#e4e8de,#f8f2e8);border:1px solid rgba(107,38,59,.25);border-radius:18px;box-shadow:0 12px 35px rgba(62,48,42,.06)}
+.register{display:block;padding:clamp(23px,5vw,45px);background:linear-gradient(125deg,#e4e8de,#f8f2e8);border:1px solid rgba(107,38,59,.25);border-radius:18px;box-shadow:0 12px 35px rgba(62,48,42,.06)}
 .register h2{margin:8px 0;font:600 clamp(28px,4vw,42px) var(--display)}
 .register p{max-width:570px;color:#6e6a62;font-size:13px}
 .fees{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
@@ -257,6 +286,7 @@ footer a{color:#e6b14b}
 /* ================= responsive ================= */
 @media(max-width:1000px){
   .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .reg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:900px){
   .event-grid,.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -267,7 +297,8 @@ footer a{color:#e6b14b}
   .nav-cta{display:none}
   .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:16px;padding:18px 22px;background:var(--night);border-bottom:1px solid #55412f}
   .nav-links.open{display:flex}
-  .info-grid,.detail-columns,.register{grid-template-columns:1fr}
+  .info-grid,.detail-columns{grid-template-columns:1fr}
+  .detail-aside{order:-1}
   .transport{grid-template-columns:1fr}
 }
 @media(max-width:650px){
@@ -294,11 +325,13 @@ footer a{color:#e6b14b}
   .instagram-gallery{grid-template-columns:1fr;max-width:420px;margin:auto}
   .schedule-row{grid-template-columns:86px 1fr;gap:9px}
   .contact-card{min-height:190px;padding:28px 24px}
-  .register .btn{width:100%}
+  .reg-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .reg-card:last-child:nth-child(odd){grid-column:1 / -1}
+  .fact-list{grid-template-columns:1fr}
+  .fact-list dt{padding-bottom:0;border-bottom:0}
   .footer-inner{flex-direction:column;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
-     
 </style>
 </head>
 <body>
@@ -384,14 +417,12 @@ footer a{color:#e6b14b}
 </div></section>
 
 <section id="register" class="tint"><div class="wrap"><div class="register">
-  <div>
-    <div class="eyebrow">YOUR NEXT MOVE</div>
-    <h2>Be part of the new era.</h2>
-    <p>Choose your event, complete registration and get ready to build, present, design and compete at INNOVATIX ’26 2.0.</p>
-    <div class="fees"><span class="fee-pill">CSI Members <b id="feeInlineCsi">₹200</b></span><span class="fee-pill">Non-CSI <b id="feeInlineNon">₹270</b></span></div>
-    <div class="notice" id="formNotice">The registration form will be available soon. Please contact the organisers below for help.</div>
-  </div>
-  <div><a class="btn register-link" href="#register">REGISTER NOW ↗</a></div>
+  <div class="eyebrow">YOUR NEXT MOVE</div>
+  <h2>Be part of the new era.</h2>
+  <p>Each event has its own registration form. Pick your event below, complete its form and get ready to build, present, design and compete at INNOVATIX ’26 2.0.</p>
+  <div class="fees"><span class="fee-pill">CSI Members <b id="feeInlineCsi">₹200</b></span><span class="fee-pill">Non-CSI <b id="feeInlineNon">₹270</b></span></div>
+  <div class="reg-grid" id="regGrid"></div>
+  <div class="notice" id="formNotice">This event's registration form will be available soon. Please contact the event coordinators for help.</div>
 </div></div></section>
 
 <section id="instagram"><div class="wrap">
@@ -424,7 +455,7 @@ footer a{color:#e6b14b}
   const pad = n => String(n).padStart(2, "0");
   const events = c.events || [];
   const t = c.transport || {};
-  const formOK = typeof c.formLink === "string" && /^https?:\/\//i.test(c.formLink) && !c.formLink.includes("PASTE_YOUR");
+  const validLink = u => typeof u === "string" && /^https?:\/\//i.test(u) && !u.includes("PASTE_YOUR");
   const regOpen = () => c.registrationOpen !== false &&
     (!c.registrationCloses || Date.now() < new Date(c.registrationCloses).getTime());
 
@@ -437,11 +468,10 @@ footer a{color:#e6b14b}
         a.removeAttribute("href"); a.classList.add("is-closed"); a.setAttribute("aria-disabled", "true");
         return;
       }
-      if (formOK) { a.href = c.formLink; a.target = "_blank"; a.rel = "noopener"; }
-      else {
-        a.href = "#register";
-        a.onclick = () => $("formNotice").classList.add("show");
-      }
+      const form = a.dataset.form;               // event-specific Google Form
+      if (form === undefined) { a.href = "#register"; return; }   // general buttons jump to the event list
+      if (validLink(form)) { a.href = form; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      else { a.href = "#register"; a.onclick = () => $("formNotice").classList.add("show"); }
     });
     $("statusText").textContent = open ? "SYSTEM ONLINE · REGISTRATION OPEN" : "REGISTRATION CLOSED";
     $("status").classList.toggle("closed", !open);
@@ -462,22 +492,46 @@ footer a{color:#e6b14b}
   }
   function findEvent(id) {
     id = decodeURIComponent(id || "").toLowerCase();
-    return events.find(e => String(e.id).toLowerCase() === id);
+    return events.find(e => [e.id, ...(e.aliases || [])].some(x => String(x).toLowerCase() === id));
   }
+  const telLink = p => { const d = String(p || "").replace(/\D/g, ""); return d ? `<a href="tel:+91${d.slice(-10)}">${esc(p)}</a>` : ""; };
   function renderDetail(e) {
+    const facts = (e.details || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     $("detailPanel").innerHTML = `
       <div class="eyebrow">EVENT BRIEFING / ${esc(e.code)}</div>
       <div class="category">${esc(e.category)}</div>
       <h2>${esc(e.name)}</h2>
+      ${e.tagline ? `<p class="detail-tagline">${esc(e.tagline)}</p>` : ""}
       <p class="detail-desc">${esc(e.description)}</p>
       <div class="detail-columns">
-        <div class="detail-box"><h3>MISSION OBJECTIVES</h3><ul>${(e.highlights || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        <div class="detail-box"><h3>PARTICIPATION</h3>
-          <p class="detail-note">${esc(e.participation || "Further details will be announced by the organisers.")}</p>
-          <a class="btn register-link" href="#register" style="margin-top:12px">REGISTER FOR THIS EVENT ↗</a>
+        <div class="detail-main">
+          ${facts ? `<div class="detail-box"><h3>EVENT DETAILS</h3><dl class="fact-list">${facts}</dl></div>` : ""}
+          ${(e.rules || []).length ? `<div class="detail-box"><h3>${esc((e.rulesTitle || "Rules").toUpperCase())}</h3><ul>${e.rules.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          ${e.outcome ? `<div class="detail-box"><h3>EXPECTED OUTCOME</h3><p>${esc(e.outcome)}</p></div>` : ""}
+          ${(e.judging || []).length ? `<div class="detail-box"><h3>JUDGING CRITERIA</h3><ul class="chips">${e.judging.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         </div>
+        <aside class="detail-aside">
+          <div class="detail-box register-box">
+            <h3>REGISTER FOR ${esc(e.name.toUpperCase())}</h3>
+            <div class="fee-line"><span>CSI members</span><b>${money(c.csiFee ?? 200)}</b></div>
+            <div class="fee-line"><span>Non-CSI</span><b>${money(c.nonCsiFee ?? 270)}</b></div>
+            <p style="margin-top:10px">Register before ${esc(c.deadline || "the deadline")}. The form opens in a new tab.</p>
+            <a class="btn register-link" data-form="${esc(e.formLink || "")}" href="#register">REGISTER FOR THIS EVENT ↗</a>
+          </div>
+          ${(e.contacts || []).length ? `<div class="detail-box"><h3>EVENT COORDINATORS</h3><ul class="event-contacts">${e.contacts.map(x => `<li><span>${esc(x.name)}</span>${telLink(x.phone)}</li>`).join("")}</ul></div>` : ""}
+        </aside>
       </div>`;
     linkButtons();
+  }
+  function renderRegister() {
+    $("regGrid").innerHTML = events.map((e, i) => `
+      <div class="reg-card">
+        <span class="event-num">${esc(e.code || pad(i + 1))} / ${total}</span>
+        <b>${esc(e.name)}</b>
+        <span class="cat">${esc(e.category)}</span>
+        <a class="btn register-link" data-form="${esc(e.formLink || "")}" href="#register">REGISTER ↗</a>
+        <a class="more" href="#event/${encodeURIComponent(e.id)}">VIEW DETAILS</a>
+      </div>`).join("");
   }
 
   /* ---- simple router: #event/<id> shows a briefing, anything else shows the main page ---- */
@@ -529,7 +583,8 @@ footer a{color:#e6b14b}
       ["When and where is INNOVATIX?", `INNOVATIX ’26 2.0 takes place on ${c.eventDateLabel || "the event day"} at ${where}.`],
       ["What is the registration fee?", `CSI members pay ${money(c.csiFee)} and non-CSI participants pay ${money(c.nonCsiFee)}.`],
       ["What is the registration deadline?", `Complete your registration before ${c.deadline || "the deadline"}.`],
-      ["Can I participate individually?", "It depends on the event. Open any event above to see its participation format, or contact the organisers."],
+      ["Can I participate individually?", events.map(e => `${e.name}: ${((e.details || []).find(d => /participation/i.test(d[0])) || [, "see event details"])[1]}`).join(". ") + "."],
+      ["How do I register?", "Each event has its own Google Form. Use the Register buttons in the Registration section, or open an event and click “Register for this event”."],
       ["Will transportation be available?", t.route
         ? `Yes. Buses run on the ${t.route} route${t.morning ? ` in the morning (${t.morning})` : ""}${t.evening ? ` and in the evening (${t.evening})` : ""}.`
         : "Transport details will be announced soon."],
@@ -577,7 +632,7 @@ footer a{color:#e6b14b}
   ["csiFee", "feeInlineCsi"].forEach(id => $(id).textContent = money(c.csiFee ?? 200));
   ["nonCsiFee", "feeInlineNon"].forEach(id => $(id).textContent = money(c.nonCsiFee ?? 270));
 
-  renderEvents(); renderSchedule(); renderContacts(); renderTransport(); renderFaq(); renderInstagram();
+  renderEvents(); renderRegister(); renderSchedule(); renderContacts(); renderTransport(); renderFaq(); renderInstagram();
   linkButtons(); countdown(); timer = setInterval(countdown, 1000);
   // re-check registration status every minute so it closes on time even if the page stays open
   setInterval(linkButtons, 60000);
@@ -590,9 +645,6 @@ footer a{color:#e6b14b}
   window.addEventListener("hashchange", route);
   route();
 })();
-     
-</script>
-
 </script>
 </body>
 </html>

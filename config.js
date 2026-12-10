@@ -3,6 +3,7 @@
 
 window.INNOVATIX_CONFIG = {
   // Registration
+  // Each event has its own form link (see "events" below). This general form is no longer used on the site.
   formLink: "https://forms.gle/2Vx7tfCwtLTQa3Wr8",
   registrationOpen: true,
   registrationCloses: "2026-12-27T23:59:59+05:30",
@@ -33,83 +34,149 @@ window.INNOVATIX_CONFIG = {
     { name: "Swathe", phone: "9965233077" }
   ],
 
-  // Technical events
+  // Technical events — each event has its own Google Form (formLink)
   events: [
     {
-      id: "techpitch",
+      id: "proto-spark",
+      aliases: ["techpitch", "project-presentation", "paper-project-presentation"],
       code: "01",
       icon: "⌁",
-      name: "TechPitch",
+      name: "Proto Spark",
       category: "Project Presentation",
-      short: "Showcase your project and the idea that drives it.",
-      description: "Showcase a project, prototype or working concept. Explain the problem it addresses, how your solution works, and the technical decisions behind it.",
-      highlights: [
-        "Prototype or project demonstration",
-        "Problem-solving and implementation",
-        "Originality and technical understanding",
-        "Clarity of the project pitch"
+      tagline: "Build. Showcase. Make an Impact.",
+      short: "Showcase your project and present practical solutions to real-world challenges.",
+      description: "Bring your ideas to life! Showcase your innovative projects, demonstrate your technical expertise, and present practical solutions to real-world challenges. Let your creativity and innovation take centre stage!",
+      details: [
+        ["Participation", "Team of 1–4 members"],
+        ["System requirements", "Participants must bring their own laptops and any necessary hardware components"],
+        ["Presentation format", "PowerPoint (PPT) format is preferred"],
+        ["Template", "SIH template is preferred"],
+        ["Duration", "10 minutes per team (including Q&A)"]
       ],
-      participation: "Participation format: Either as a team of 2–3 or individually."
+      rules: [
+        "Projects must be developed by the participating team.",
+        "Third-party tools, libraries and resources must be appropriately acknowledged.",
+        "Projects must be functional and ready for demonstration."
+      ],
+      rulesTitle: "Guidelines",
+      outcome: "Demonstration of a working prototype or completed project that addresses a real-world problem through an innovative and practical solution.",
+      judging: ["Innovation", "Problem-solving approach", "Technical implementation", "Functionality", "Presentation skills", "Practical applicability", "Q&A session"],
+      contacts: [
+        { name: "Sweta T", phone: "7010089522" },
+        { name: "Santhiya R", phone: "7305643721" }
+      ],
+      formLink: "https://forms.gle/vcpKinh4dUfJ8SkJ9"
     },
     {
       id: "decodex",
       code: "02",
       icon: "◇",
-      name: "DecodeX",
-      category: "Decoding Event",
-      short: "Decode the given code.",
-      description: "Test your programming skills and logical thinking through decoding challenges designed to reward accuracy and efficient solutions.",
-      highlights: [
-        "Programming and logic",
-        "Code reading and decoding",
-        "Accuracy and efficiency"
+      name: "decodeX",
+      category: "Technical Decoding Challenge",
+      tagline: "Put your logical thinking and technical decoding skills to the test!",
+      short: "Crack binary, ciphers and hidden messages across three timed rounds.",
+      description: "Solve a series of challenging puzzles involving binary, encryption, encoding and hidden messages. Analyse the given clues, identify the decoding techniques and uncover the correct answers within the limited time.",
+      details: [
+        ["Participation", "Team of 2 members"],
+        ["Topics", "Binary, Morse Code, Caesar Cipher, Hexadecimal, Vigenère Cipher, Base64 and other technical decoding methods"],
+        ["System requirement", "Participants can bring their own laptops"],
+        ["Duration", "60 minutes"],
+        ["Rounds", "3 progressive rounds with 5 questions each (15 questions in total)"]
       ],
-      participation: "Participation format: Individual event."
+      rules: [
+        "Each question allows only one final submission. Once submitted, the answer cannot be changed.",
+        "Round 2 unlocks after completing Round 1, and Round 3 unlocks after completing Round 2.",
+        "Clues: each question provides a hint to guide participants without directly revealing the answer."
+      ],
+      outcome: "Decode hidden messages and solve technical challenges using logical reasoning, pattern recognition and problem-solving skills.",
+      judging: ["Correctness of answers", "Points earned", "Successful completion of challenges across all three rounds"],
+      contacts: [
+        { name: "Devv Sharann S", phone: "9042634589" },
+        { name: "Bhavani S", phone: "7339250206" }
+      ],
+      formLink: "https://forms.gle/LVc5cEMkpw8hvQHQ7"
     },
     {
       id: "codequest",
       code: "03",
       icon: "</>",
       name: "CodeQuest",
-      category: "Coding Event",
-      short: "Think fast, write smart and take on the coding challenge.",
-      description: "Test your programming skills and logical thinking through coding challenges designed to reward problem-solving, accuracy and efficient solutions.",
-      highlights: [
-        "Programming and logic",
-        "Problem-solving under time constraints",
-        "Code accuracy and efficiency"
+      category: "Coding Challenge",
+      tagline: "Code isn't just syntax — it's the art of breaking chaos into clear, logical steps.",
+      short: "Solve 4 coding problems correctly with the shortest code you can write.",
+      description: "Bring your sharpest reasoning, map out your approach, and turn tough problems into clean solutions. Each team receives 4 coding problems. They must solve them correctly while trying to minimise their code length.",
+      details: [
+        ["Participation", "Team of 1–2 members"],
+        ["Languages & tools", "Java / C / C++ / Python / JS, Notepad / VS Code"],
+        ["System requirement", "Participants can use Computer Centre (CC) systems"],
+        ["Duration", "60 minutes"]
       ],
-      participation: "Language requirements, rounds and participation format will be announced by the organisers."
+      rules: ["No AI assistance.", "No internet support."],
+      outcome: "Find the optimal solution for the given problem.",
+      judging: ["Code quality", "Approach specified"],
+      contacts: [
+        { name: "Barathram B", phone: "6380564753" },
+        { name: "Hari Kumaran K S", phone: "7708936875" }
+      ],
+      formLink: "https://forms.gle/CzuqNQwWcpQbJmov8"
     },
     {
-      id: "pixelforge",
+      id: "designverse",
+      aliases: ["pixelforge"],
       code: "04",
       icon: "▧",
-      name: "PixelForge",
-      category: "UI/UX & Graphics",
-      short: "Shape pixels into experiences that make an impact.",
-      description: "Explore interface design and visual creativity. Build or present a thoughtful design that balances usability, clarity and visual appeal.",
-      highlights: [
-        "UI/UX thinking",
-        "Visual communication and graphics",
-        "Creativity and usability"
+      name: "DesignVerse",
+      category: "UI/UX Design Challenge",
+      tagline: "Turn your creativity into seamless digital experiences!",
+      short: "Design a user-friendly app or website interface for a real-world problem in Figma.",
+      description: "DesignVerse challenges participants to transform ideas into visually appealing, user-friendly and interactive digital interfaces. Create an innovative app or website design by solving a given real-world design challenge. Showcase your creativity, design thinking and user experience skills through modern UI/UX tools.",
+      details: [
+        ["Participation", "Individual or team of 2 members"],
+        ["Tools", "Figma"],
+        ["System requirement", "Participants can either use the systems at KEC's Computer Centre (CC) or bring their own laptops"],
+        ["Duration", "50 minutes"],
+        ["Challenge", "Participants will be given a real-world problem statement and must design an app or website interface with creative layouts, suitable navigation and user-friendly features"]
       ],
-      participation: "Tools, task format and participation details will be announced by the organisers."
+      rules: [
+        "Participants must create their own designs within the given time.",
+        "Pre-designed templates and copied designs are not allowed.",
+        "Designs must be relevant to the assigned challenge."
+      ],
+      outcome: "Develop an attractive and user-friendly UI/UX design that demonstrates creativity, functionality and effective design principles.",
+      judging: ["Creativity", "Visual appeal", "User experience", "Layout and navigation", "Relevance to the problem statement", "Overall presentation"],
+      contacts: [
+        { name: "Navina", phone: "9443588495" },
+        { name: "Joshitha Gawri Balaji", phone: "9342033699" },
+        { name: "Swathe", phone: "9965233077" }
+      ],
+      formLink: "https://forms.gle/CDGy4XZUkURU8KYb8"
     },
     {
       id: "promptcraft",
       code: "05",
       icon: "✳",
       name: "PromptCraft",
-      category: "AI & Generative Tools",
-      short: "Direct generative tools with precision, imagination and intent.",
-      description: "Explore how carefully designed prompts and generative tools can turn ideas into useful outputs. Demonstrate your creativity and ability to guide AI tools effectively.",
-      highlights: [
-        "Prompt design and refinement",
-        "AI and generative tools",
-        "Creative and useful outputs"
+      category: "AI & Generative Tools Challenge",
+      tagline: "Unleash your creativity with the power of Artificial Intelligence!",
+      short: "Turn simple ideas into impressive AI-generated creations with effective prompts.",
+      description: "Transform simple ideas into impressive AI-generated creations using effective prompts. Explore generative AI tools, tackle creative challenges and showcase your prompt-engineering skills to produce the best possible results.",
+      details: [
+        ["Participation", "Individual or team of 2 members"],
+        ["Tools", "ChatGPT, Google Gemini, Microsoft Copilot, Canva AI and other generative AI tools"],
+        ["System requirement", "Participants can either use the systems at KEC's Computer Centre (CC) or bring their own laptops"],
+        ["Duration", "50 minutes"]
       ],
-      participation: "Permitted tools, task format and participation details will be announced by the organisers."
+      rules: [
+        "Participants must create their own prompts and complete the assigned challenges within the given time.",
+        "Copying other participants' work is not allowed."
+      ],
+      outcome: "Create innovative and relevant AI-generated outputs using effective prompting techniques and creativity.",
+      judging: ["Prompt quality", "Creativity", "Relevance and accuracy of output", "Effective use of AI tools", "Presentation"],
+      contacts: [
+        { name: "Manoj", phone: "9698670731" },
+        { name: "Dhayananth", phone: "7845123053" }
+      ],
+      formLink: "https://forms.gle/7SxM1rVYDLvQLvpB6"
     }
   ],
 
