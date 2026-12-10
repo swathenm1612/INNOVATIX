@@ -3,8 +3,8 @@
 
 window.INNOVATIX_CONFIG = {
   // Registration
-  // Each event has its own form link (see "events" below). This general form is no longer used on the site.
-  formLink: "https://forms.gle/2Vx7tfCwtLTQa3Wr8",
+  // STEP 1 — MAIN registration form. Every student fills this first and receives an INX ID by email.
+  formLink: "https://docs.google.com/forms/d/e/1FAIpQLScNVnxTq4Ys5xXiAGqt11bmiR0C34t5F4Dltvm0iXumoAJ49A/viewform",
   registrationOpen: true,
   registrationCloses: "2026-12-27T23:59:59+05:30",
   deadline: "27 December 2026",
@@ -34,7 +34,7 @@ window.INNOVATIX_CONFIG = {
     { name: "Swathe", phone: "9965233077" }
   ],
 
-  // Technical events — each event has its own Google Form (formLink)
+  // Technical events — STEP 2: each event has its own Google Form (formLink), filled using the INX ID
   events: [
     {
       id: "proto-spark",

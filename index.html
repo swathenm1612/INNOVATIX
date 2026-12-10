@@ -205,6 +205,28 @@ section.tint{background:rgba(255,250,240,.5)}
 .event-contacts li{margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--ink)}
 .event-contacts a{font:500 13px var(--mono);color:var(--wine)}
 .event-contacts a:hover{text-decoration:underline}
+/* ---------- how to register (3 steps) ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:step}
+.step{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 24px 24px;background:var(--card);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--sage)}
+.step:nth-child(2){box-shadow:7px 7px 0 var(--gold)}
+.step:nth-child(3){box-shadow:7px 7px 0 var(--red)}
+.step-num{display:inline-grid;place-items:center;width:46px;height:46px;font:400 26px/1 var(--title);color:#fff8ec;background:var(--red);border:2px solid var(--ink)}
+.step:first-child .step-num{background:var(--forest)}
+.step h3{margin:4px 0 0;font:700 1.25rem/1.25 var(--display);color:var(--ink)}
+.step p{margin:0;font-size:14px;line-height:1.65;color:#5f5b55;flex:1}
+.step p b{color:var(--ink)}
+.step .btn{align-self:flex-start;margin-top:6px}
+.step-note{display:flex;gap:12px;align-items:flex-start;margin-top:30px;padding:16px 20px;font-size:14px;line-height:1.6;color:#4a2a1f;background:#fbe9d6;border:2px dashed var(--red)}
+.step-note b{color:var(--red)}
+.inx{font:700 .95em var(--mono);color:var(--red);background:#f1e2c8;padding:1px 6px;border:1px solid rgba(33,26,22,.25)}
+.reg-step{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding:20px 22px;background:var(--forest);color:#fff1d9;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(33,26,22,.16)}
+.reg-step span{display:block;font:900 10px var(--mono);letter-spacing:.16em;color:#e5b84e}
+.reg-step b{font:700 18px var(--display)}
+.register .reg-step p{margin:4px 0 0;color:#e9ddc8;font-size:13px;max-width:640px}
+.reg-step2{margin:30px 0 0;font:900 11px var(--mono);letter-spacing:.16em;color:var(--red)}
+.reg-step2 + p{margin:6px 0 0;font-size:13px;color:#6e6a62}
+.need-inx{margin-top:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#fff1d9;background:rgba(255,241,217,.08);border:1px dashed rgba(229,184,78,.6)}
+.need-inx a{color:#f5d58b;font-weight:800;text-decoration:underline}
 .reg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
 .reg-card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(33,26,22,.12)}
 .reg-card .event-num{display:block}
@@ -289,6 +311,7 @@ footer a{color:#e6b14b}
   .reg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:900px){
+  .steps{grid-template-columns:1fr}
   .event-grid,.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .section-head{flex-direction:column;align-items:start}
 }
@@ -340,9 +363,9 @@ footer a{color:#e6b14b}
 <nav aria-label="Main"><div class="wrap nav-inner">
   <a class="brand" href="#home"><span class="brand-mark">IX</span><span>INNOVATIX <small>’26 2.0 / TECHNICAL SYMPOSIUM</small></span></a>
   <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#transport">Transport</a><a href="#register">Register</a><a class="ig-link" href="https://www.instagram.com/csi_kec/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#transport">Transport</a><a href="#how-to-register">Register</a><a class="ig-link" href="https://www.instagram.com/csi_kec/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#contact">Contact</a>
   </div>
-  <a class="btn nav-cta register-link" href="#register">REGISTER NOW ↗</a>
+  <a class="btn nav-cta register-link" href="#how-to-register">REGISTER NOW ↓</a>
   <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
 </div></nav>
 
@@ -358,7 +381,7 @@ footer a{color:#e6b14b}
   <div class="eyebrow">COMPUTER SOCIETY OF INDIA · KONGU ENGINEERING COLLEGE</div>
   <h1 class="hero-title"><span class="title-main">INNOVATIX<span class="title-mark">’26</span></span><span class="title-accent">2.0</span></h1>
   <p class="hero-desc">A technical extravaganza for bold ideas and future-ready minds. Enter the arena of projects, prototypes, code, design and generative intelligence.</p>
-  <div class="hero-actions"><a class="btn register-link" href="#register">SECURE YOUR SPOT ↗</a><a class="btn" href="#events">EXPLORE EVENTS ↓</a></div>
+  <div class="hero-actions"><a class="btn register-link" data-form="main" href="#how-to-register">STEP 1: MAIN REGISTRATION ↗</a><a class="btn" href="#how-to-register">HOW TO REGISTER ↓</a></div>
   <div class="countdown" id="countdown" aria-live="polite">
     <div class="count"><b id="days">--</b><span>DAYS</span></div>
     <div class="count"><b id="hours">--</b><span>HOURS</span></div>
@@ -371,6 +394,30 @@ footer a{color:#e6b14b}
     <div class="meta-item">FORMAT<b>In-person symposium</b></div>
   </div>
 </div></div></header>
+
+<section id="how-to-register" class="tint"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">REGISTRATION IN 3 STEPS</div><h2>How to register.</h2></div><p>Every participant must complete the main registration first. Event registrations are done afterwards using your INX ID.</p></div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <h3>Fill the main registration form</h3>
+      <p>Complete the <b>INNOVATIX main registration form</b> with your details. This is compulsory for every participant.</p>
+      <a class="btn register-link" data-form="main" href="#how-to-register">FILL MAIN REGISTRATION FORM ↗</a>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <h3>Get your INX ID by email</h3>
+      <p>After you submit the main form, you will receive an <b>email containing your unique <span class="inx">INX ID</span></b>. Keep it safe. If you don’t see it, check your Spam or Promotions folder.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <h3>Register for your events</h3>
+      <p>Open the <b>event-wise Google Form</b> of each event you want to join and enter your <span class="inx">INX ID</span> there to complete your event registration.</p>
+      <a class="btn" href="#register">GO TO EVENT FORMS ↓</a>
+    </div>
+  </div>
+  <div class="step-note"><span aria-hidden="true">⚠️</span><div><b>Important:</b> Event registration forms ask for your <span class="inx">INX ID</span>. You will receive it only after filling the main registration form, so please complete Step 1 before registering for any event.</div></div>
+</div></section>
 
 <section id="events"><div class="wrap">
   <div class="section-head"><div><div class="eyebrow" id="eventsEyebrow">CHOOSE YOUR ARENA / 05 EVENTS</div><h2>Enter the competition.</h2></div><p>Select an event to open its briefing, explore what it involves and continue directly to registration.</p></div>
@@ -419,8 +466,14 @@ footer a{color:#e6b14b}
 <section id="register" class="tint"><div class="wrap"><div class="register">
   <div class="eyebrow">YOUR NEXT MOVE</div>
   <h2>Be part of the new era.</h2>
-  <p>Each event has its own registration form. Pick your event below, complete its form and get ready to build, present, design and compete at INNOVATIX ’26 2.0.</p>
+  <p>Complete the main registration first, check your email for your INX ID, then register for each event you want to join.</p>
   <div class="fees"><span class="fee-pill">CSI Members <b id="feeInlineCsi">₹200</b></span><span class="fee-pill">Non-CSI <b id="feeInlineNon">₹270</b></span></div>
+  <div class="reg-step">
+    <div><span>STEP 1 · COMPULSORY</span><b>Main registration form</b><p>Fill this first. You will receive an email with your INX ID.</p></div>
+    <a class="btn register-link" data-form="main" href="#how-to-register">FILL MAIN REGISTRATION FORM ↗</a>
+  </div>
+  <div class="reg-step2">STEP 3 · EVENT-WISE REGISTRATION (AFTER YOU RECEIVE YOUR INX ID)</div>
+  <p>Use your INX ID in the form of each event you want to participate in.</p>
   <div class="reg-grid" id="regGrid"></div>
   <div class="notice" id="formNotice">This event's registration form will be available soon. Please contact the event coordinators for help.</div>
 </div></div></section>
@@ -468,8 +521,9 @@ footer a{color:#e6b14b}
         a.removeAttribute("href"); a.classList.add("is-closed"); a.setAttribute("aria-disabled", "true");
         return;
       }
-      const form = a.dataset.form;               // event-specific Google Form
-      if (form === undefined) { a.href = "#register"; return; }   // general buttons jump to the event list
+      let form = a.dataset.form;                 // "main" = main registration form, otherwise an event's Google Form
+      if (form === undefined) { a.href = "#how-to-register"; return; }   // general buttons jump to the 3-step guide
+      if (form === "main") form = c.formLink;
       if (validLink(form)) { a.href = form; a.target = "_blank"; a.rel = "noopener noreferrer"; }
       else { a.href = "#register"; a.onclick = () => $("formNotice").classList.add("show"); }
     });
@@ -516,6 +570,7 @@ footer a{color:#e6b14b}
             <div class="fee-line"><span>CSI members</span><b>${money(c.csiFee ?? 200)}</b></div>
             <div class="fee-line"><span>Non-CSI</span><b>${money(c.nonCsiFee ?? 270)}</b></div>
             <p style="margin-top:10px">Register before ${esc(c.deadline || "the deadline")}. The form opens in a new tab.</p>
+            <div class="need-inx">This form asks for your <b>INX ID</b>. Don’t have one yet? <a class="register-link" data-form="main" href="#how-to-register">Fill the main registration form first ↗</a> and you’ll receive it by email.</div>
             <a class="btn register-link" data-form="${esc(e.formLink || "")}" href="#register">REGISTER FOR THIS EVENT ↗</a>
           </div>
           ${(e.contacts || []).length ? `<div class="detail-box"><h3>EVENT COORDINATORS</h3><ul class="event-contacts">${e.contacts.map(x => `<li><span>${esc(x.name)}</span>${telLink(x.phone)}</li>`).join("")}</ul></div>` : ""}
@@ -584,7 +639,8 @@ footer a{color:#e6b14b}
       ["What is the registration fee?", `CSI members pay ${money(c.csiFee)} and non-CSI participants pay ${money(c.nonCsiFee)}.`],
       ["What is the registration deadline?", `Complete your registration before ${c.deadline || "the deadline"}.`],
       ["Can I participate individually?", events.map(e => `${e.name}: ${((e.details || []).find(d => /participation/i.test(d[0])) || [, "see event details"])[1]}`).join(". ") + "."],
-      ["How do I register?", "Each event has its own Google Form. Use the Register buttons in the Registration section, or open an event and click “Register for this event”."],
+      ["How do I register?", "Step 1: fill the main registration form. Step 2: you will receive an email with your INX ID. Step 3: use that INX ID to fill the Google Form of each event you want to join."],
+      ["What is an INX ID and where do I get it?", "The INX ID is your unique participant ID for INNOVATIX ’26 2.0. It is sent to your email only after you submit the main registration form. You need it to fill every event registration form. If you can’t find the email, check your Spam or Promotions folder, or contact the organisers."],
       ["Will transportation be available?", t.route
         ? `Yes. Buses run on the ${t.route} route${t.morning ? ` in the morning (${t.morning})` : ""}${t.evening ? ` and in the evening (${t.evening})` : ""}.`
         : "Transport details will be announced soon."],
