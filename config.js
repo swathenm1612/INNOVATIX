@@ -118,7 +118,7 @@ window.INNOVATIX_CONFIG = {
         { name: "Barathram B", phone: "6380564753" },
         { name: "Hari Kumaran K S", phone: "7708936875" }
       ],
-      formLink: "https://forms.gle/CzuqNQwWcpQbJmov8"
+      formLink: "https://docs.google.com/forms/d/e/1FAIpQLSexWwc3es8AzAZ_TYsmWslwcDfVMjpHImnsj_8qwl3H2LPspg/viewform"
     },
     {
       id: "designverse",
