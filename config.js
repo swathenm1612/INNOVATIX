@@ -6,8 +6,10 @@ window.INNOVATIX_CONFIG = {
   // STEP 1 — MAIN registration form. Every student fills this first and receives an INX ID by email.
   formLink: "https://docs.google.com/forms/d/e/1FAIpQLScNVnxTq4Ys5xXiAGqt11bmiR0C34t5F4Dltvm0iXumoAJ49A/viewform",
   registrationOpen: true,
-  registrationCloses: "2026-12-28T23:59:59+05:30",
+  registrationCloses: "2026-12-28T23:59:59+05:30",      // MAIN registration form closes after this
   deadline: "28 December 2026",
+  eventRegistrationCloses: "2026-12-29T23:59:59+05:30", // event-wise forms close after this (29 Dec, midnight)
+  eventDeadline: "29 December 2026, 11:59 PM",
   csiFee: 200,
   nonCsiFee: 270,
   prizePool: 12000,

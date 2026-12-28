@@ -445,7 +445,7 @@ footer a{color:#e6b14b}
   <div class="info-grid">
     <div class="info-card"><div class="eyebrow">CSI MEMBERS</div><div class="big" id="csiFee">₹200</div><p>Registration fee for CSI members.</p></div>
     <div class="info-card"><div class="eyebrow">NON-CSI MEMBERS</div><div class="big" id="nonCsiFee">₹270</div><p>Registration fee for non-CSI participants.</p></div>
-    <div class="info-card"><div class="eyebrow">DEADLINE</div><div class="big" id="deadline">27 December 2026</div><p>Complete registration before the deadline.</p></div>
+    <div class="info-card"><div class="eyebrow">DEADLINE</div><div class="big" id="deadline">27 December 2026</div><p id="deadlineNote">Complete registration before the deadline.</p></div>
   </div>
 </div></section>
 
@@ -509,26 +509,36 @@ footer a{color:#e6b14b}
   const events = c.events || [];
   const t = c.transport || {};
   const validLink = u => typeof u === "string" && /^https?:\/\//i.test(u) && !u.includes("PASTE_YOUR");
+  const before = t => !t || Date.now() < new Date(t).getTime();
+  // event-wise forms stay open until eventRegistrationCloses (falls back to the main deadline)
+  const eventOpen = () => c.registrationOpen !== false && before(c.eventRegistrationCloses || c.registrationCloses);
   const regOpen = () => c.registrationOpen !== false &&
     (!c.registrationCloses || Date.now() < new Date(c.registrationCloses).getTime());
 
   /* ---- registration buttons + status badge ---- */
+  function closeLink(a, label) {
+    if (!a.classList.contains("btn")) { a.replaceWith(document.createTextNode(label.toLowerCase())); return; }
+    a.textContent = label;
+    a.removeAttribute("href"); a.removeAttribute("target"); a.classList.add("is-closed"); a.setAttribute("aria-disabled", "true");
+  }
   function linkButtons() {
-    const open = regOpen();
+    const mainOpen = regOpen(), evOpen = eventOpen();
+    if (!mainOpen) document.querySelectorAll(".need-inx").forEach(n => n.innerHTML =
+      "This form asks for your <b>INX ID</b>, which was sent by email after the main registration. The main registration is now closed. If you registered but can’t find your INX ID, check your Spam folder or contact the event coordinators below.");
     document.querySelectorAll(".register-link").forEach(a => {
-      if (!open) {
-        a.textContent = "REGISTRATION CLOSED";
-        a.removeAttribute("href"); a.classList.add("is-closed"); a.setAttribute("aria-disabled", "true");
-        return;
-      }
       let form = a.dataset.form;                 // "main" = main registration form, otherwise an event's Google Form
       if (form === undefined) { a.href = "#how-to-register"; return; }   // general buttons jump to the 3-step guide
-      if (form === "main") form = c.formLink;
+      if (form === "main") {
+        if (!mainOpen) return closeLink(a, "MAIN REGISTRATION CLOSED");
+        form = c.formLink;
+      } else if (!evOpen) return closeLink(a, "REGISTRATION CLOSED");
       if (validLink(form)) { a.href = form; a.target = "_blank"; a.rel = "noopener noreferrer"; }
       else { a.href = "#register"; a.onclick = () => $("formNotice").classList.add("show"); }
     });
-    $("statusText").textContent = open ? "SYSTEM ONLINE · REGISTRATION OPEN" : "REGISTRATION CLOSED";
-    $("status").classList.toggle("closed", !open);
+    $("statusText").textContent = mainOpen ? "SYSTEM ONLINE · REGISTRATION OPEN"
+      : evOpen ? `EVENT REGISTRATION OPEN TILL ${(c.eventDeadline || "").toUpperCase()}`
+      : "REGISTRATION CLOSED";
+    $("status").classList.toggle("closed", !mainOpen && !evOpen);
   }
 
   /* ---- events ---- */
@@ -569,7 +579,7 @@ footer a{color:#e6b14b}
             <h3>REGISTER FOR ${esc(e.name.toUpperCase())}</h3>
             <div class="fee-line"><span>CSI members</span><b>${money(c.csiFee ?? 200)}</b></div>
             <div class="fee-line"><span>Non-CSI</span><b>${money(c.nonCsiFee ?? 270)}</b></div>
-            <p style="margin-top:10px">Register before ${esc(c.deadline || "the deadline")}. The form opens in a new tab.</p>
+            <p style="margin-top:10px">Event registration is open till ${esc(c.eventDeadline || c.deadline || "the deadline")}. The form opens in a new tab.</p>
             <div class="need-inx">This form asks for your <b>INX ID</b>. Don’t have one yet? <a class="register-link" data-form="main" href="#how-to-register">Fill the main registration form first ↗</a> and you’ll receive it by email.</div>
             <a class="btn register-link" data-form="${esc(e.formLink || "")}" href="#register">REGISTER FOR THIS EVENT ↗</a>
           </div>
@@ -637,7 +647,9 @@ footer a{color:#e6b14b}
     const list = [
       ["When and where is INNOVATIX?", `INNOVATIX ’26 2.0 takes place on ${c.eventDateLabel || "the event day"} at ${where}.`],
       ["What is the registration fee?", `CSI members pay ${money(c.csiFee)} and non-CSI participants pay ${money(c.nonCsiFee)}.`],
-      ["What is the registration deadline?", `Complete your registration before ${c.deadline || "the deadline"}.`],
+      ["What is the registration deadline?", c.eventDeadline
+        ? `Main registration closes on ${c.deadline}. Event-wise registration forms stay open till ${c.eventDeadline}.`
+        : `Complete your registration before ${c.deadline || "the deadline"}.`],
       ["Can I participate individually?", events.map(e => `${e.name}: ${((e.details || []).find(d => /participation/i.test(d[0])) || [, "see event details"])[1]}`).join(". ") + "."],
       ["How do I register?", "Step 1: fill the main registration form. Step 2: you will receive an email with your INX ID. Step 3: use that INX ID to fill the Google Form of each event you want to join."],
       ["What is an INX ID and where do I get it?", "The INX ID is your unique participant ID for INNOVATIX ’26 2.0. It is sent to your email only after you submit the main registration form. You need it to fill every event registration form. If you can’t find the email, check your Spam or Promotions folder, or contact the organisers."],
@@ -683,7 +695,10 @@ footer a{color:#e6b14b}
   if (c.eventDateLabel) $("dateLabel").textContent = c.eventDateLabel;
   if (c.venue) { $("venueLabel").textContent = c.venue; $("venueName").textContent = c.venue; }
   if (c.venueDetail) $("venueDetail").textContent = c.venueDetail;
-  if (c.deadline) $("deadline").textContent = c.deadline;
+  if (c.eventDeadline) {
+    $("deadline").textContent = c.eventDeadline;
+    $("deadlineNote").textContent = `Event-wise registration forms close at this time. Main registration closes on ${c.deadline}.`;
+  } else if (c.deadline) $("deadline").textContent = c.deadline;
   if (c.prizePool) $("prizePool").textContent = money(c.prizePool);
   ["csiFee", "feeInlineCsi"].forEach(id => $(id).textContent = money(c.csiFee ?? 200));
   ["nonCsiFee", "feeInlineNon"].forEach(id => $(id).textContent = money(c.nonCsiFee ?? 270));
